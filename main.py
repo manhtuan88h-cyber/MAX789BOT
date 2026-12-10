@@ -390,7 +390,35 @@ async def pending(update: Update, context: ContextTypes.DEFAULT_TYPE):
             f"Yêu cầu #{r['id']} | User {r['user_id']} | {money(r['amount'])}\\n"
             f"Thông tin: {r['payout_details']}\\n/approve {r['id']} hoặc /reject {r['id']}"
         )
+async def broadcast(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    if not is_admin(update.effective_user.id):
+        return
 
+    if not context.args:
+        await update.message.reply_text("Dùng: /broadcast Nội dung thông báo")
+        return
+
+    message = "📢 THÔNG BÁO MAX789\n\n" + " ".join(context.args)
+
+    with db() as con:
+        users = con.execute("SELECT user_id FROM users").fetchall()
+
+    success = 0
+    failed = 0
+
+    for user in users:
+        try:
+            await context.bot.send_message(
+                chat_id=user["user_id"],
+                text=message
+            )
+            success += 1
+        except Exception:
+            failed += 1
+
+    await update.message.reply_text(
+        f"✅ Gửi thành công: {success}\n❌ Thất bại: {failed}"
+    )
 async def review_withdrawal(update: Update, context: ContextTypes.DEFAULT_TYPE, approve: bool):
     if not is_admin(update.effective_user.id):
         return
