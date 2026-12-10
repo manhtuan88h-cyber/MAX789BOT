@@ -162,8 +162,8 @@ async def invite(update: Update, context: ContextTypes.DEFAULT_TYPE):
     me = await context.bot.get_me()
     link = f"https://t.me/{me.username}?start=ref_{update.effective_user.id}"
     await update.message.reply_text(
-        "👥 Link mời bạn bè của bạn:\\n"
-        f"{link}\\n\\n"
+        "👥 Link mời bạn bè của bạn:\n"
+        f"{link}\n\n"
         f"Thưởng giới thiệu: {money(REFERRAL_REWARD)} khi người được mời đổi code thành công lần đầu.",
         reply_markup=MENU,
         disable_web_page_preview=True
