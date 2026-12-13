@@ -81,7 +81,8 @@ CATALOG_SITES = [
     "E39", "ON68", "RR88", "XX88", "MM88", "G099",
     "NOHU", "MMOO", "789P", "TT88", "S8", "HI88",
     "SHBET", "F8BET", "789BET", "NEW88", "MB66", "8KBET",
-    "U888", "ABC88", "88CLB", "J88", "SV66", "KK8"
+    "U888", "ABC88", "88CLB", "J88", "SV66", "KK8" ,"C168",
+    "Cm88","Sc88","XX8","AD88","S8","LLwin","F168","Fly88",
 ]
 
 
