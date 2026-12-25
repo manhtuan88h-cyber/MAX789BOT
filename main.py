@@ -97,6 +97,7 @@ async def start(update, context):
     await update.effective_message.reply_text(
         "🎲 TÀI XỈU CHẴN LẺ\n"
         "Chào mừng bạn đến với tài xỉu 789CLUB!\n"
+        "CODE TÂN THỦ 50K : TANTHU789CLUB.\n"
         "🎁 Tặng Code tân thủ: 50.000đ — cược được ngay, thắng cược tiếp được.\n"
         " 💸 Rút tiền: nạp tối thiểu 20.000đ, cược tối thiểu 3 vòng.\n"
         f"Chọn mục bên dưới 👇\n💎 Số dư: {fmt(x['points'])} vnd",
