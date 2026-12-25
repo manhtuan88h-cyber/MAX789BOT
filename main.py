@@ -82,8 +82,8 @@ async def start(update, context):
     x = get_user(update.effective_user)
     await update.effective_message.reply_text(
         "🎲 TÀI XỈU CHẴN LẺ\n"
-        "Chào mừng bạn đến với tài xỉu 789club!\n"
-        "🎁 Tặng tân thủ: 50.000đ — cược được ngay, thắng cược tiếp được.\n"
+        "Chào mừng bạn đến với tài xỉu 789CLUB!\n"
+        "🎁 Tặng Code tân thủ: 50.000đ — cược được ngay, thắng cược tiếp được.\n"
         " 💸 Rút tiền: nạp tối thiểu 20.000đ, cược tối thiểu 3 vòng.\n"
         f"Chọn mục bên dưới 👇\n💎 Số dư: {fmt(x['points'])} vnd",
         reply_markup=menu(),
@@ -220,8 +220,8 @@ async def callback(update, context):
     elif data.startswith("door_"):
         pending[uid] = data[5:]
         keyboard = InlineKeyboardMarkup([
-            [InlineKeyboardButton("10.000 vnd", callback_data="bet_10000"), InlineKeyboardButton("20.000 điểm", callback_data="bet_20000")],
-            [InlineKeyboardButton("50.000 vnd", callback_data="bet_50000")],
+            [InlineKeyboardButton("10.000 VND", callback_data="bet_10000"), InlineKeyboardButton("20.000 VND", callback_data="bet_20000")],
+            [InlineKeyboardButton("50.000 VND", callback_data="bet_50000")],
             [InlineKeyboardButton("⬅️ Chọn cửa", callback_data="play")],
         ])
         await query.edit_message_text(f"🎯 Cửa: {pending[uid]}\n💎 Số dư: {fmt(x['points'])} điểm\nChọn mức cược:", reply_markup=keyboard)
@@ -285,7 +285,7 @@ async def callback(update, context):
             [InlineKeyboardButton("⬅️ Về menu", callback_data="home")],
         ])
         await query.edit_message_text(
-            "💎 NẠP TIỀN – CHẾ ĐỘ DEMO\n"
+            "💎 NẠP TIỀN .\n"
             "Chọn mệnh giá để xem ảnh QR mẫu.\n"
             "⚠️ Đây là cổng thanh toán: tự động cộng tiền sau khi chuyển.",
             reply_markup=keyboard,
@@ -295,10 +295,10 @@ async def callback(update, context):
         amount = int(data.split("_", 1)[1])
         caption = (
             "💎 THÔNG TIN NẠP TIỀN QR \n"
-            "Ngân hàng: TPBank \n"
-            "Số tài khoản: [0000]\n"
+            "🏦 Ngân hàng: TPBank \n"
+            " 💳Số tài khoản: [39790028888]\n"
             f"Số tiền hiển thị: {fmt(amount)}đ\n"
-            "Nội dung: naptien83786\n"
+            "📝 Nội dung: naptien83786\n"
             "⚠️ Quét QR ,  chuyển tiền tự động cộng tiền."
         )
         keyboard = InlineKeyboardMarkup([
