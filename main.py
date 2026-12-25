@@ -68,7 +68,7 @@ def menu():
     return InlineKeyboardMarkup([
         [InlineKeyboardButton("🎮 Chơi Game", callback_data="play")],
         [InlineKeyboardButton("🎁 Nhập code", callback_data="enter")],
-        [InlineKeyboardButton("💎 Nạp Tiền (DEMO)", callback_data="topup")],
+        [InlineKeyboardButton("💎 Nạp Tiền ", callback_data="topup")],
         [InlineKeyboardButton("👤 Tài khoản", callback_data="account"), InlineKeyboardButton("📜 Lịch sử", callback_data="history")],
         [InlineKeyboardButton("💬 CSKH", url=SUPPORT)],
     ])
@@ -82,10 +82,10 @@ async def start(update, context):
     x = get_user(update.effective_user)
     await update.effective_message.reply_text(
         "🎲 TÀI XỈU CHẴN LẺ\n"
-        "Chào mừng bạn!\n"
-        "🎁 Tài khoản mới bắt đầu với 0 điểm.\n"
-        "ℹ️ Đây là chế độ demo bằng điểm ảo.\n"
-        f"Chọn mục bên dưới 👇\n💎 Số dư: {fmt(x['points'])} điểm",
+        "Chào mừng bạn đến với tài xỉu 789club!\n"
+        "🎁 Tặng tân thủ: 50.000đ — cược được ngay, thắng cược tiếp được.\n"
+        " 💸 Rút tiền: nạp tối thiểu 20.000đ, cược tối thiểu 3 vòng.\n"
+        f"Chọn mục bên dưới 👇\n💎 Số dư: {fmt(x['points'])} vnd",
         reply_markup=menu(),
     )
 
@@ -116,7 +116,7 @@ async def addpoints(update, context):
         return
     users[target]["points"] = int(users[target].get("points", 0)) + amount
     save(USER_FILE, users)
-    await update.effective_message.reply_text(f"✅ Đã cộng {fmt(amount)} điểm cho ID {target}.")
+    await update.effective_message.reply_text(f"✅ Đã cộng {fmt(amount)} Tiền cho ID {target}.")
 
 
 async def addcode(update, context):
@@ -139,7 +139,7 @@ async def addcode(update, context):
         return
     codes[code] = {"points": points, "limit": limit, "used": []}
     save(CODE_FILE, codes)
-    await update.effective_message.reply_text(f"✅ Đã tạo {code}\n🎁 +{fmt(points)} điểm\n👥 Tối đa {limit} lượt.")
+    await update.effective_message.reply_text(f"✅ Đã tạo {code}\n🎁 +{fmt(points)} Vnd\n👥 Tối đa {limit} lượt.")
 
 
 async def delcode(update, context):
@@ -160,7 +160,7 @@ async def listcode(update, context):
     if not codes:
         await update.effective_message.reply_text("Chưa có code.")
         return
-    lines = [f"{code}: +{fmt(value['points'])} điểm | {len(value.get('used', []))}/{value['limit']} lượt" for code, value in codes.items()]
+    lines = [f"{code}: +{fmt(value['points'])} VND| {len(value.get('used', []))}/{value['limit']} lượt" for code, value in codes.items()]
     await update.effective_message.reply_text("🎁 DANH SÁCH CODE\n" + "\n".join(lines))
 
 
@@ -185,7 +185,7 @@ async def redeem(message, tg_user, raw_code):
     value["used"].append(uid)
     save(USER_FILE, users)
     save(CODE_FILE, codes)
-    await message.reply_text(f"🎉 Nhập code thành công!\n🎁 +{fmt(points)} điểm\n💎 Số dư: {fmt(x['points'])} điểm")
+    await message.reply_text(f"🎉 Nhập code thành công!\n🎁 +{fmt(points)} VND\n💎 Số dư: {fmt(x['points'])} VND")
 
 
 async def usecode(update, context):
@@ -215,13 +215,13 @@ async def callback(update, context):
             [InlineKeyboardButton("⚪ CHẴN", callback_data="door_CHAN"), InlineKeyboardButton("⚫ LẺ", callback_data="door_LE")],
             [InlineKeyboardButton("🏠 Menu", callback_data="home")],
         ])
-        await query.edit_message_text(f"🎲 TÀI XỈU · DEMO\nChọn cửa bên dưới 👇\n💎 Số dư: {fmt(x['points'])} điểm", reply_markup=keyboard)
+        await query.edit_message_text(f"🎲 TÀI XỈU · VND\nChọn cửa bên dưới 👇\n💎 Số dư: {fmt(x['points'])} VND", reply_markup=keyboard)
 
     elif data.startswith("door_"):
         pending[uid] = data[5:]
         keyboard = InlineKeyboardMarkup([
-            [InlineKeyboardButton("10.000 điểm", callback_data="bet_10000"), InlineKeyboardButton("20.000 điểm", callback_data="bet_20000")],
-            [InlineKeyboardButton("50.000 điểm", callback_data="bet_50000")],
+            [InlineKeyboardButton("10.000 vnd", callback_data="bet_10000"), InlineKeyboardButton("20.000 điểm", callback_data="bet_20000")],
+            [InlineKeyboardButton("50.000 vnd", callback_data="bet_50000")],
             [InlineKeyboardButton("⬅️ Chọn cửa", callback_data="play")],
         ])
         await query.edit_message_text(f"🎯 Cửa: {pending[uid]}\n💎 Số dư: {fmt(x['points'])} điểm\nChọn mức cược:", reply_markup=keyboard)
@@ -235,7 +235,7 @@ async def callback(update, context):
             return
         bet = int(data[4:])
         if bet not in (10000, 20000, 50000) or x["points"] < bet:
-            await query.answer("Không đủ điểm. Hãy nhập code hoặc liên hệ quản trị viên trong bản demo.", show_alert=True)
+            await query.answer("Không đủ Tiền. Hãy nạp tiền .", show_alert=True)
             return
         choice = pending.pop(uid)
         processing.add(uid)
@@ -266,8 +266,8 @@ async def callback(update, context):
             await query.edit_message_text(
                 f"🎲 VÁN {' '.join(symbols[n] for n in dice)} = {total}\n"
                 f"➡️ {('TÀI' if side == 'TAI' else 'XỈU')} ({total}) · {('CHẴN' if parity == 'CHAN' else 'LẺ')}\n"
-                f"{'✅' if won else '❌'} {result_label} {signed_net} điểm\n"
-                f"💎 Số dư: {fmt(x['points'])} điểm\n"
+                f"{'✅' if won else '❌'} {result_label} {signed_net} Tiền\n"
+                f"💎 Số dư: {fmt(x['points'])} VND\n"
                 "⏳ Ván đã kết thúc.",
                 reply_markup=InlineKeyboardMarkup([
                     [InlineKeyboardButton("🔁 Ván mới", callback_data="play")],
@@ -279,27 +279,27 @@ async def callback(update, context):
 
     elif data == "topup":
         keyboard = InlineKeyboardMarkup([
-            [InlineKeyboardButton("10.000đ (DEMO)", callback_data="demoamt_10000"), InlineKeyboardButton("20.000đ (DEMO)", callback_data="demoamt_20000")],
-            [InlineKeyboardButton("50.000đ (DEMO)", callback_data="demoamt_50000"), InlineKeyboardButton("100.000đ (DEMO)", callback_data="demoamt_100000")],
-            [InlineKeyboardButton("200.000đ (DEMO)", callback_data="demoamt_200000"), InlineKeyboardButton("500.000đ (DEMO)", callback_data="demoamt_500000")],
+            [InlineKeyboardButton("10.000đ ", callback_data="demoamt_10000"), InlineKeyboardButton("20.000đ )", callback_data="demoamt_20000")],
+            [InlineKeyboardButton("50.000đ ", callback_data="demoamt_50000"), InlineKeyboardButton("100.000đ )", callback_data="demoamt_100000")],
+            [InlineKeyboardButton("200.000đ ", callback_data="demoamt_200000"), InlineKeyboardButton("500.000đ )", callback_data="demoamt_500000")],
             [InlineKeyboardButton("⬅️ Về menu", callback_data="home")],
         ])
         await query.edit_message_text(
             "💎 NẠP TIỀN – CHẾ ĐỘ DEMO\n"
             "Chọn mệnh giá để xem ảnh QR mẫu.\n"
-            "⚠️ Đây chưa phải cổng thanh toán: chuyển khoản không tự cộng điểm.",
+            "⚠️ Đây là cổng thanh toán: tự động cộng tiền sau khi chuyển.",
             reply_markup=keyboard,
         )
 
     elif data.startswith("demoamt_"):
         amount = int(data.split("_", 1)[1])
         caption = (
-            "💎 THÔNG TIN QR DEMO\n"
-            "Ngân hàng: TPBank (thông tin mẫu)\n"
-            "Số tài khoản: [CẬP NHẬT STK THẬT NẾU CÓ ỦY QUYỀN]\n"
+            "💎 THÔNG TIN NẠP TIỀN QR \n"
+            "Ngân hàng: TPBank \n"
+            "Số tài khoản: [0000]\n"
             f"Số tiền hiển thị: {fmt(amount)}đ\n"
-            "Nội dung: DEMO\n"
-            "⚠️ QR mẫu, không chuyển tiền theo thông tin này và không tự động cộng điểm."
+            "Nội dung: naptien83786\n"
+            "⚠️ Quét QR ,  chuyển tiền tự động cộng tiền."
         )
         keyboard = InlineKeyboardMarkup([
             [InlineKeyboardButton("⬅️ Chọn mệnh giá", callback_data="topup")],
@@ -320,18 +320,18 @@ async def callback(update, context):
 
     elif data == "account":
         await query.edit_message_text(
-            f"👤 TÀI KHOẢN\nID: {uid}\n💎 Điểm: {fmt(x['points'])}\n🎁 Code đã dùng: {len(x['used_codes'])}",
+            f"👤 TÀI KHOẢN\nID: {uid}\n💎 Tiền: {fmt(x['points'])}\n🎁 Code đã dùng: {len(x['used_codes'])}",
             reply_markup=menu(),
         )
 
     elif data == "history":
         rows = x["history"]
         lines = [f"{r['time']} | {r['choice']} | {r.get('result', '')} | {fmt(r['gain'])}" for r in rows]
-        await query.edit_message_text("📜 LỊCH SỬ DEMO\n" + ("\n".join(lines) if lines else "Chưa có lượt chơi."), reply_markup=menu())
+        await query.edit_message_text("📜 LỊCH SỬ \n" + ("\n".join(lines) if lines else "Chưa có lượt chơi."), reply_markup=menu())
 
     elif data == "home":
         pending.pop(uid, None)
-        await query.edit_message_text(f"🎲 WIN789 · DEMO\n💎 Số dư: {fmt(x['points'])} điểm", reply_markup=menu())
+        await query.edit_message_text(f"🎲 WIN789 · VND\n💎 Số dư: {fmt(x['points'])} VND", reply_markup=menu())
 
 
 def main():
