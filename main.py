@@ -32,7 +32,12 @@ def dice_for(c):
     return random.choice(valid)
 async def start(u,c):
     x=user(u.effective_user)
-    await u.message.reply_text(f"🎲 WIN789 · Tiền\n💎 Số dư: {fmt(x['points'])} Tiền",reply_markup=menu())
+    await u.message.reply_text(f"🎲 TÀI XỈU CHẴN LẺ 
+Xin chào bạn
+🎁 Tặng tân thủ: 50.000đ — cược được ngay, thắng cược tiếp được
+💸 Rút tiền: nạp tối thiểu 20.000đ, cược tối thiểu 3 vòng
+
+Chọn mục bên dưới 👇 Số dư: {fmt(x['points'])} Tiền",reply_markup=menu())
 async def users_cmd(u,c):
     if u.effective_user.id!=ADMIN:return
     out=[f"👥 TỔNG: {len(users)}"]
@@ -100,7 +105,7 @@ async def cb(u,c):
         kb=InlineKeyboardMarkup([[InlineKeyboardButton("🔴 TÀI 11–18",callback_data="door_TAI"),InlineKeyboardButton("🔵 XỈU 4–10",callback_data="door_XIU")],
         [InlineKeyboardButton("⚪ CHẴN",callback_data="door_CHAN"),InlineKeyboardButton("⚫ LẺ",callback_data="door_LE")],
         [InlineKeyboardButton("🏠 Menu",callback_data="home")]])
-        await q.edit_message_text(f"🎲 TÀI XỈU · VÁN \n⏳ Đang nhận lượt chơi\n💹 Tỉ lệ  x1.95\n\nChọn Tài/Xỉu/Chẵn/Lẻ 👇\n💎 Số dư: {fmt(x['points'])} Tiền",reply_markup=kb)
+        await q.edit_message_text(f"🎲 TÀI XỈU · VÁN ⏳ Đang nhận lượt chơi💹 Tỉ lệ  x1.95\nChọn Tài/Xỉu/Chẵn/Lẻ 👇\n💎 Số dư: {fmt(x['points'])} Tiền",reply_markup=kb)
     elif d.startswith("door_"):
         ch=d[5:];pending[uid]=ch
         kb=InlineKeyboardMarkup([[InlineKeyboardButton("10.000vnd",callback_data="bet_10000"),InlineKeyboardButton("20K điểm",callback_data="bet_20000")],[InlineKeyboardButton("50K điểm",callback_data="bet_50000")],[InlineKeyboardButton("⬅️ Chọn cửa",callback_data="play")]])
@@ -116,7 +121,7 @@ async def cb(u,c):
         ch=pending.pop(uid)
         processing.add(uid)
         try:
-            await q.edit_message_text("⏳ Vui lòng chờ 30 giây...\\n🎲 Bot đang xử lý lượt chơi .\\n💎 ")
+            await q.edit_message_text("⏳ Vui lòng chờ 30 giây....🎲 Bot đang xử lý lượt chơi .💎 ")
             await asyncio.sleep(30)
             ds=dice_for(ch);total=sum(ds);ret=int(bet*1.95);gain=ret-bet
             x["points"]+=gain;x["wins"]+=1
@@ -124,7 +129,7 @@ async def cb(u,c):
             x["history"].insert(0,{"time":datetime.now().strftime("%d/%m %H:%M"),"choice":ch,"bet":bet,"gain":gain})
             x["history"]=x["history"][:10];save(UF,users)
             parity="CHẴN" if total%2==0 else "LẺ";side="TÀI" if total>=11 else "XỈU"
-            await q.edit_message_text(f"🎲 KẾT QUẢ VÁN \n{' '.join(sy[n] for n in ds)} = {total}\n➡️ {side} ({total}) · {parity}\\n✅ THẮNG  +{fmt(gain)} Tiền\\n💎 Số dư: {fmt(x['points'])} Tiền\\n⏳ Ván đã kết thúc, chờ ván mới nhé!.",reply_markup=InlineKeyboardMarkup([[InlineKeyboardButton("🔁 Ván mới",callback_data="play")],[InlineKeyboardButton("🏠 Menu",callback_data="home")]]))
+            await q.edit_message_text(f"🎲 KẾT QUẢ VÁN {' '.join(sy[n] for n in ds)} = {total}\n➡️ {side} ({total}) · {parity}\\n✅ THẮNG  +{fmt(gain)} Tiền\\n💎 Số dư: {fmt(x['points'])} Tiền\\n⏳ Ván đã kết thúc, chờ ván mới nhé!.",reply_markup=InlineKeyboardMarkup([[InlineKeyboardButton("🔁 Ván mới",callback_data="play")],[InlineKeyboardButton("🏠 Menu",callback_data="home")]]))
         finally:
             processing.discard(uid)
     elif d=="topup":
@@ -148,8 +153,7 @@ async def cb(u,c):
             "⚠️ Số Tài Khoản : 10000\n"
             "Số Tiền 20.000đ\n"
             "Nội dung Napas20vn\n"
-            "Quét Qr hoặc chuyển tiền nhanh."
-        )
+            "Quét Qr hoặc chuyển tiền nhanh.")
         with open("QR_VietQR.png","rb") as photo:
             await q.message.reply_photo(
                 photo=photo,
