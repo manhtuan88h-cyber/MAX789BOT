@@ -150,7 +150,7 @@ async def cb(u,c):
             "Nếu cần điểm thử nghiệm, liên hệ CSKH @mavcna88 hoặc quản trị viên.\\n"
             "Admin có thể cấp điểm bằng lệnh /addpoints USER_ID DIEM."
         )
-        with open("demo_qr.png","rb") as photo:
+        with open("QR_VietQR.png","rb") as photo:
             await q.message.reply_photo(
                 photo=photo,
                 caption=caption,
