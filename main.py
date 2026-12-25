@@ -32,11 +32,9 @@ def dice_for(c):
     return random.choice(valid)
 async def start(u,c):
     x=user(u.effective_user)
-    await u.message.reply_text(f"🎲 TÀI XỈU CHẴN LẺ 
-Xin chào bạn
+    await u.message.reply_text(f"🎲 TÀI XỈU CHẴN LẺ Xin chào bạn
 🎁 Tặng tân thủ: 50.000đ — cược được ngay, thắng cược tiếp được
 💸 Rút tiền: nạp tối thiểu 20.000đ, cược tối thiểu 3 vòng
-
 Chọn mục bên dưới 👇 Số dư: {fmt(x['points'])} Tiền",reply_markup=menu())
 async def users_cmd(u,c):
     if u.effective_user.id!=ADMIN:return
@@ -134,9 +132,9 @@ async def cb(u,c):
             processing.discard(uid)
     elif d=="topup":
         kb=InlineKeyboardMarkup([
-            [InlineKeyboardButton("10.000 vnd",callback_data="napamt_10000"),InlineKeyboardButton("20.000 vnd",callback_data="napamt_20000")],
-            [InlineKeyboardButton("50.000 vnd",callback_data="napamt_50000"),InlineKeyboardButton("100.000 vnd",callback_data="napamt_100000")],
-            [InlineKeyboardButton("200.000 vnd",callback_data="napamt_200000"),InlineKeyboardButton("500.000 vnd",callback_data="napamt_500000")],
+            [InlineKeyboardButton("10.000 vnd",callback_data="napamt_10000"),InlineKeyboardButton("20.000 vnd",callback_data="demoamt_20000")],
+            [InlineKeyboardButton("50.000 vnd",callback_data="napamt_50000"),InlineKeyboardButton("100.000 vnd",callback_data="demoamt_100000")],
+            [InlineKeyboardButton("200.000 vnd",callback_data="napamt_200000"),InlineKeyboardButton("500.000 vnd",callback_data="demoamt_500000")],
             [InlineKeyboardButton("⬅️ Về menu",callback_data="home")]
         ])
         await q.edit_message_text(
