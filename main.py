@@ -340,7 +340,7 @@ async def callback(update, context):
         caption = (
             "💎 THÔNG TIN NẠP TIỀN QR \n"
             "🏦 Ngân hàng: TPBank \n"
-            " 💳Số tài khoản: [39790028888]\n"
+            " 💳Số tài khoản:39790028888\n"
             f"Số tiền hiển thị: {fmt(amount)}đ\n"
             "📝 Nội dung: naptien83786\n"
             "⚠️ Quét QR ,  chuyển tiền tự động cộng tiền."
@@ -358,7 +358,7 @@ async def callback(update, context):
     elif data == "enter":
         context.user_data["wait_code"] = True
         await query.edit_message_text(
-            "🎁 Gửi mã code ở tin nhắn tiếp theo. Mỗi tài khoản dùng mỗi mã một lần.",
+            "🎁 Gửi mã code ở tin nhắn tiếp theo. CODE chỉ sử dụng được một lần.",
             reply_markup=InlineKeyboardMarkup([[InlineKeyboardButton("🏠 Menu", callback_data="home")]]),
         )
 
