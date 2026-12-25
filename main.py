@@ -313,7 +313,7 @@ async def callback(update, context):
                 f"🎲 VÁN {' '.join(symbols[n] for n in dice)} = {total}\n"
                 f"➡️ {('TÀI' if side == 'TAI' else 'XỈU')} ({total}) · {('CHẴN' if parity == 'CHAN' else 'LẺ')}\n"
                 f"{'✅' if won else '❌'} {result_label} {signed_net} Tiền\n"
-                f"{'⚠️ CHẾ ĐỘ DEMO AUTO-WIN\\n' if AUTO_WIN else ''}"
+                f"{'VUI LÒNG CHỜ CHƠI VÁN MỚI\n' if AUTO_WIN else ''}"
                 f"💎 Số dư: {fmt(x['points'])} VND\n"
                 "⏳ Ván đã kết thúc.",
                 reply_markup=InlineKeyboardMarkup([
