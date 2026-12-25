@@ -498,7 +498,7 @@ async def callback(update, context):
             "💎 THÔNG TIN NẠP TIỀN QR\n"
             "🏦 Ngân hàng: TPBank\n"
             "💳 Số tài khoản: 39790028888\n"
-            f"💵 Số tiền: {fmt(amount)}đ\\n"
+            f"💵 Số tiền: {fmt(amount)}đ\n"
             f"📝 Nội dung chuyển khoản: {transfer_code}\n"
             "Nếu QR tự điền nội dung cũ, hãy sửa nội dung chuyển khoản thành mã NAP ở trên. "
             "Sau khi chuyển khoản thành công, bấm nút bên dưới. "
