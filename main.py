@@ -21,7 +21,7 @@ def user(t):
     users[k].setdefault("used_codes",[]);users[k].setdefault("history",[])
     users[k]["name"]=t.full_name;users[k]["username"]=t.username or "";save(UF,users);return users[k]
 def menu():
-    return InlineKeyboardMarkup([[InlineKeyboardButton("🎮 Chơi thử",callback_data="play")],
+    return InlineKeyboardMarkup([[InlineKeyboardButton("🎮 Chơi ",callback_data="play")],
     [InlineKeyboardButton("🎁 Nhập code",callback_data="enter")],
     [InlineKeyboardButton("👤 Tài khoản",callback_data="account"),InlineKeyboardButton("📜 Lịch sử",callback_data="history")],
     [InlineKeyboardButton("💬 CSKH",url=SUPPORT)]])
@@ -31,7 +31,7 @@ def dice_for(c):
     return random.choice(valid)
 async def start(u,c):
     x=user(u.effective_user)
-    await u.message.reply_text(f"🎲 WIN789 · DEMO\n💎 Số dư: {fmt(x['points'])} điểm ảo",reply_markup=menu())
+    await u.message.reply_text(f"🎲 WIN789 · Tiền\n💎 Số dư: {fmt(x['points'])} Tiền",reply_markup=menu())
 async def users_cmd(u,c):
     if u.effective_user.id!=ADMIN:return
     out=[f"👥 TỔNG: {len(users)}"]
@@ -46,7 +46,7 @@ async def addcode(u,c):
     except:
         await u.message.reply_text("Điểm và số lượt phải là số.");return
     if not re.fullmatch(r"[A-Z0-9_-]{3,32}",code) or pts<=0 or limit<=0:
-        await u.message.reply_text("Code 3–32 ký tự (chữ/số/_/-); điểm và lượt phải > 0.");return
+        await u.message.reply_text("Code 3–32 ký tự (chữ/số/_/-); tiền và lượt phải > 0.");return
     if code in codes:
         await u.message.reply_text("Code đã tồn tại.");return
     codes[code]={"points":pts,"limit":limit,"used":[]};save(CF,codes)
@@ -59,7 +59,7 @@ async def delcode(u,c):
 async def listcode(u,c):
     if u.effective_user.id!=ADMIN:return
     if not codes:await u.message.reply_text("Chưa có code.");return
-    await u.message.reply_text("🎁 DANH SÁCH CODE\n"+"\n".join(f"{k}: +{fmt(v['points'])} điểm | {len(v['used'])}/{v['limit']} lượt" for k,v in codes.items()))
+    await u.message.reply_text("🎁 DANH SÁCH CODE\n"+"\n".join(f"{k}: +{fmt(v['points'])} tiền | {len(v['used'])}/{v['limit']} lượt" for k,v in codes.items()))
 async def redeem(msg,t,raw):
     x=user(t);uid=str(t.id);code=raw.strip().upper();v=codes.get(code)
     if not v:await msg.reply_text("❌ Code không tồn tại.");return
@@ -82,23 +82,23 @@ async def cb(u,c):
         kb=InlineKeyboardMarkup([[InlineKeyboardButton("🔴 TÀI 11–18",callback_data="door_TAI"),InlineKeyboardButton("🔵 XỈU 4–10",callback_data="door_XIU")],
         [InlineKeyboardButton("⚪ CHẴN",callback_data="door_CHAN"),InlineKeyboardButton("⚫ LẺ",callback_data="door_LE")],
         [InlineKeyboardButton("🏠 Menu",callback_data="home")]])
-        await q.edit_message_text(f"🎲 TÀI XỈU · VÁN DEMO\n⏳ Đang nhận lượt chơi\n💹 Tỉ lệ mô phỏng x1.95\n\nChọn Tài/Xỉu/Chẵn/Lẻ 👇\n💎 Số dư: {fmt(x['points'])} điểm ảo",reply_markup=kb)
+        await q.edit_message_text(f"🎲 TÀI XỈU · VÁN ⏳ Đang nhận lượt chơi\n💹 Tỉ lệ mô phỏng x1.95\n\nChọn Tài/Xỉu/Chẵn/Lẻ 👇\n💎 Số dư: {fmt(x['points'])} điểm ảo",reply_markup=kb)
     elif d.startswith("door_"):
         ch=d[5:];pending[uid]=ch
-        kb=InlineKeyboardMarkup([[InlineKeyboardButton("10K điểm",callback_data="bet_10000"),InlineKeyboardButton("20K điểm",callback_data="bet_20000")],[InlineKeyboardButton("50K điểm",callback_data="bet_50000")],[InlineKeyboardButton("⬅️ Chọn cửa",callback_data="play")]])
-        await q.edit_message_text(f"🎯 Cửa: {ch}\n💎 Số dư: {fmt(x['points'])} điểm ảo\n\nChọn mức điểm ảo:",reply_markup=kb)
+        kb=InlineKeyboardMarkup([[InlineKeyboardButton("10K điểm",callback_data="bet_10000"),InlineKeyboardButton("20K ",callback_data="bet_20000")],[InlineKeyboardButton("50K ",callback_data="bet_50000")],[InlineKeyboardButton("⬅️ Chọn cửa",callback_data="play")]])
+        await q.edit_message_text(f"🎯 Cửa: {ch}\n💎 Số dư: {fmt(x['points'])} Tiền\n\nChọn mức cược:",reply_markup=kb)
     elif d.startswith("bet_"):
         if uid in processing:
-            await q.answer("Lượt DEMO đang xử lý, vui lòng chờ.",show_alert=True);return
+            await q.answer("Lượt Chơi đang xử lý, vui lòng chờ.",show_alert=True);return
         if uid not in pending:
             await q.edit_message_text("Phiên đã hết.",reply_markup=menu());return
         bet=int(d[4:])
         if bet not in (10000,20000,50000) or x["points"]<bet:
-            await q.answer("Không đủ điểm ảo.",show_alert=True);return
+            await q.answer("Không đủ tiền.",show_alert=True);return
         ch=pending.pop(uid)
         processing.add(uid)
         try:
-            await q.edit_message_text("⏳ Vui lòng chờ 30 giây...\\n🎲 Bot đang xử lý lượt chơi DEMO.\\n💎 Điểm sử dụng là điểm ảo, không quy đổi.")
+            await q.edit_message_text("⏳ Vui lòng chờ 30 giây...\\n🎲 Bot đang xử lý lượt chơi .\\n💎 , vui lòng chờ.")
             await asyncio.sleep(30)
             ds=dice_for(ch);total=sum(ds);ret=int(bet*1.95);gain=ret-bet
             x["points"]+=gain;x["wins"]+=1
@@ -106,18 +106,18 @@ async def cb(u,c):
             x["history"].insert(0,{"time":datetime.now().strftime("%d/%m %H:%M"),"choice":ch,"bet":bet,"gain":gain})
             x["history"]=x["history"][:10];save(UF,users)
             parity="CHẴN" if total%2==0 else "LẺ";side="TÀI" if total>=11 else "XỈU"
-            await q.edit_message_text(f"🎲 KẾT QUẢ VÁN DEMO\\n{' '.join(sy[n] for n in ds)} = {total}\\n➡️ {side} ({total}) · {parity}\\n\\n✅ THẮNG DEMO +{fmt(gain)} điểm ảo\\n💎 Số dư: {fmt(x['points'])} điểm ảo\\n\\n⏳ Ván đã kết thúc, chờ ván mới nhé!\\nĐiểm không có giá trị quy đổi.",reply_markup=InlineKeyboardMarkup([[InlineKeyboardButton("🔁 Ván mới",callback_data="play")],[InlineKeyboardButton("🏠 Menu",callback_data="home")]]))
+            await q.edit_message_text(f"🎲 KẾT QUẢ VÁN \\n{' '.join(sy[n] for n in ds)} = {total}\\n➡️ {side} ({total}) · {parity}\\n\\n✅ THẮNG  +{fmt(gain)} Tiền\\n💎 Số dư: {fmt(x['points'])} Tiền\\n\\n⏳ Ván đã kết thúc, chờ ván mới nhé!\\nĐiểm không có giá trị quy đổi.",reply_markup=InlineKeyboardMarkup([[InlineKeyboardButton("🔁 Ván mới",callback_data="play")],[InlineKeyboardButton("🏠 Menu",callback_data="home")]]))
         finally:
             processing.discard(uid)
     elif d=="enter":
         c.user_data["wait_code"]=True
         await q.edit_message_text("🎁 Gửi mã code ở tin nhắn tiếp theo. Mỗi tài khoản dùng mỗi mã một lần.",reply_markup=InlineKeyboardMarkup([[InlineKeyboardButton("🏠 Menu",callback_data="home")]]))
     elif d=="account":
-        await q.edit_message_text(f"👤 TÀI KHOẢN DEMO\nID: {uid}\n💎 Điểm ảo: {fmt(x['points'])}\n🎁 Code đã dùng: {len(x['used_codes'])}",reply_markup=menu())
+        await q.edit_message_text(f"👤 TÀI KHOẢN \nID: {uid}\n💎 Tiền: {fmt(x['points'])}\n🎁 Code đã dùng: {len(x['used_codes'])}",reply_markup=menu())
     elif d=="history":
         rows=x["history"];s="\n".join(f"{r['time']} | {r['choice']} | +{fmt(r['gain'])}" for r in rows) or "Chưa có lượt chơi."
         await q.edit_message_text("📜 LỊCH SỬ DEMO\n"+s,reply_markup=menu())
-    elif d=="home":pending.pop(uid,None);await q.edit_message_text(f"🎲 WIN789 · DEMO\n💎 Số dư: {fmt(x['points'])} điểm ảo",reply_markup=menu())
+    elif d=="home":pending.pop(uid,None);await q.edit_message_text(f"🎲 WIN789 · Tiền\n💎 Số dư: {fmt(x['points'])} Tiền",reply_markup=menu())
 def main():
     if not TOKEN:raise RuntimeError("Thiếu BOT_TOKEN")
     a=Application.builder().token(TOKEN).build()
