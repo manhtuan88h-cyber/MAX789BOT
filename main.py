@@ -477,7 +477,7 @@ async def callback(update, context):
         caption = (
             "💎 THÔNG TIN NẠP TIỀN QR \n"
             "🏦 Ngân hàng: TPBank \n"
-            " 💳Số tài khoản: [39790028888]\n"
+            " 💳Số tài khoản: 39790028888\n"
             f"Số tiền hiển thị: {fmt(amount)}đ\n"
             "📝 Nội dung: naptien83786\n"
             "⚠️ Quét QR ,  chuyển tiền tự động cộng tiền."
