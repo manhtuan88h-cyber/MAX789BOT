@@ -240,7 +240,7 @@ async def autowin(update, context):
 
     status = "BẬT" if AUTO_WIN else "TẮT"
     await update.effective_message.reply_text(
-        f"Đã {status} auto-win DEMO. Kết quả ở chế độ này là mô phỏng."
+        f"Đã {status} auto-win . Kết quả ở chế độ này ."
     )
 
 
@@ -258,7 +258,7 @@ async def callback(update, context):
             [InlineKeyboardButton("⚪ CHẴN", callback_data="door_CHAN"), InlineKeyboardButton("⚫ LẺ", callback_data="door_LE")],
             [InlineKeyboardButton("🏠 Menu", callback_data="home")],
         ])
-        await query.edit_message_text(f"🎲 TÀI XỈU · VND\nChọn cửa bên dưới 👇\n💎 Số dư: {fmt(x['points'])} VND", reply_markup=keyboard)
+        await query.edit_message_text(f"🎲 TÀI XỈU ·CHẴN LẺ\nChọn cửa bên dưới 👇\n💎 Số dư: {fmt(x['points'])} VND", reply_markup=keyboard)
 
     elif data.startswith("door_"):
         pending[uid] = data[5:]
@@ -283,7 +283,7 @@ async def callback(update, context):
         choice = pending.pop(uid)
         processing.add(uid)
         try:
-            await query.edit_message_text("⏳ Vui lòng chờ 30 giây...\n🎲 Bot đang xử lý lượt chơi.")
+            await query.edit_message_text("⏳ Vui lòng chờ 30 giây...🎲 Bot đang chờ phiên chơi.")
             await asyncio.sleep(30)
             x["points"] -= bet
             dice = roll_for_choice(choice) if AUTO_WIN else roll_dice()
