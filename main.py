@@ -498,8 +498,8 @@ async def callback(update, context):
             "💎 THÔNG TIN NẠP TIỀN QR\n"
             "🏦 Ngân hàng: TPBank\n"
             "💳 Số tài khoản: 39790028888\n"
-            f"💵 Số tiền: {fmt(amount)}đ\\n"
-            f"📝 Nội dung chuyển khoản: {transfer_code}\\n\\n"
+            f"💵 Số tiền: {fmt(amount)}đ\n"
+            f"📝 Nội dung chuyển khoản: {transfer_code}\n"
             "Nếu QR tự điền nội dung cũ, hãy sửa nội dung chuyển khoản thành mã NAP ở trên. "
             "Sau khi chuyển khoản thành công, bấm nút bên dưới. "
             "Admin sẽ kiểm tra giao dịch trước khi cộng tiền."
@@ -513,7 +513,7 @@ async def callback(update, context):
             with open(QR_FILE, "rb") as photo:
                 await query.message.reply_photo(photo=photo, caption=caption, reply_markup=keyboard)
         else:
-            await query.message.reply_text(caption + f"\n\n⚠️ Chưa tìm thấy file {QR_FILE} trên hosting.", reply_markup=keyboard)
+            await query.message.reply_text(caption + f"\n⚠️ Chưa tìm thấy file {QR_FILE} trên hosting.", reply_markup=keyboard)
 
     elif data == "deposit_sent":
         request_id = context.user_data.get("deposit_request_id")
@@ -532,7 +532,7 @@ async def callback(update, context):
         confirmation_text = (
             "⏳ ĐÃ GHI NHẬN CHUYỂN KHOẢN\n"
             f"📝 Nội dung: {transfer_code}\n"
-            f"💵 Số tiền: {fmt(amount)}đ\n\n"
+            f"💵 Số tiền: {fmt(amount)}đ\n"
             "Admin sẽ kiểm tra và duyệt tiền trong ít phút.\n"
             f"Sau 5–10 phút chưa thấy cộng tiền thì nhắn CSKH kèm mã {transfer_code} nhé."
         )
@@ -559,11 +559,11 @@ async def callback(update, context):
             await context.bot.send_message(
                 chat_id=ADMIN,
                 text=(
-                    f"💳 YÊU CẦU NẠP TIỀN #{request_id}\\n"
-                    f"👤 User: {x.get('name', 'User')} (@{x.get('username', '')})\\n"
+                    f"💳 YÊU CẦU NẠP TIỀN #{request_id}\n"
+                    f"👤 User: {x.get('name', 'User')} (@{x.get('username', '')})\n"
                     f"🆔 ID: {uid}\\n"
-                    f"💵 Số tiền: {fmt(amount)}đ\\n"
-                    f"📝 Nội dung CK: {transfer_code}\\n"
+                    f"💵 Số tiền: {fmt(amount)}đ\n"
+                    f"📝 Nội dung CK: {transfer_code}\n"
                     "⚠️ Kiểm tra giao dịch ngân hàng trước khi duyệt."
                 ),
                 reply_markup=admin_keyboard,
@@ -590,16 +590,16 @@ async def callback(update, context):
             save(USER_FILE, users)
             req["status"] = "approved"
             result_text = (
-                f"✅ NẠP TIỀN THÀNH CÔNG\\n"
-                f"💵 Số tiền: {fmt(amount)}đ đã được cộng vào tài khoản.\\n"
+                f"✅ NẠP TIỀN THÀNH CÔNG\n"
+                f"💵 Số tiền: {fmt(amount)}đ đã được cộng vào tài khoản.\n"
                 f"💎 Số dư hiện tại: {fmt(users[target]['points'])}đ"
             )
             admin_text = f"✅ Đã duyệt nạp {fmt(amount)}đ cho user {target}."
         else:
             req["status"] = "rejected"
             result_text = (
-                f"❌ YÊU CẦU NẠP TIỀN BỊ TỪ CHỐI\\n"
-                f"📝 Mã nạp: {req.get('transfer_code', request_id)}\\n"
+                f"❌ YÊU CẦU NẠP TIỀN BỊ TỪ CHỐI\n"
+                f"📝 Mã nạp: {req.get('transfer_code', request_id)}\n"
                 "Vui lòng kiểm tra lại giao dịch hoặc liên hệ CSKH."
             )
             admin_text = f"❌ Đã từ chối yêu cầu nạp của user {target}."
@@ -611,14 +611,14 @@ async def callback(update, context):
 
     elif data == "withdraw_info":
         await query.edit_message_text(
-            "💰 RÚT TIỀN\n\n"
+            "💰 RÚT TIỀN\n"
             "🏦 Rút tiền bằng lệnh:\n/rut số_tiền | ngân_hàng | số_tài_khoản | tên_chủ_tài_khoản\n"
-            "Ví dụ:\n/rut 200000 | MB Bank | 0123456789 | NGUYEN VAN A\n\n"
+            "Ví dụ:\n/rut 200000 | MB Bank | 0123456789 | NGUYEN VAN A\n"
             "⚠️ Điều kiện rút:\n"
             "• Nạp tối thiểu: 20.000đ\n"
             "• Rút tối thiểu: 100.000đ\n"
             "• Cược tối thiểu: 3 vòng\n"
-            "• Tổng cược hợp lệ tối thiểu: 150.000đ\n\n"
+            "• Tổng cược hợp lệ tối thiểu: 150.000đ\n"
             "Liên hệ: @mavcna88",
             reply_markup=InlineKeyboardMarkup([[InlineKeyboardButton("🏠 Menu", callback_data="home")]])
         )
