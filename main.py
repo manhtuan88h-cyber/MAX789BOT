@@ -159,8 +159,8 @@ async def thongbao(update, context):
     announcement = message.text.partition(" ")[2].strip() if message.text else ""
     if not announcement:
         await message.reply_text(
-            "📢 CÚ PHÁP THÔNG BÁO\\n"
-            "/thongbao Nội dung thông báo\\n"
+            "📢 CÚ PHÁP THÔNG BÁO\n"
+            "/thongbao Nội dung thông báo\n"
             "Ví dụ: /thongbao 🎉 Bot có chương trình mới!"
         )
         return
@@ -176,8 +176,8 @@ async def thongbao(update, context):
         await asyncio.sleep(0.05)
 
     await message.reply_text(
-        "📢 ĐÃ GỬI THÔNG BÁO\\n"
-        f"✅ Thành công: {sent} người\\n"
+        "📢 ĐÃ GỬI THÔNG BÁO\n"
+        f"✅ Thành công: {sent} người\n"
         f"⚠️ Thất bại: {failed} người"
     )
 
@@ -210,14 +210,14 @@ async def rut(update, context):
     parts = [part.strip() for part in raw.split("|")]
     if len(parts) != 4:
         await update.effective_message.reply_text(
-            "💰 RÚT TIỀN\n\n"
+            "💰 RÚT TIỀN\n"
             "🏦 Cú pháp:\n/rut số_tiền | ngân_hàng | số_tài_khoản | tên_chủ_tài_khoản\n"
-            "Ví dụ:\n/rut 200000 | MB Bank | 0123456789 | NGUYEN VAN A\n\n"
+            "Ví dụ:\n/rut 200000 | MB Bank | 0123456789 | NGUYEN VAN A\n"
             "⚠️ Điều kiện rút:\n"
             "• Nạp tối thiểu: 20.000đ\n"
             "• Rút tối thiểu: 100.000đ\n"
             "• Cược tối thiểu: 3 vòng\n"
-            "• Tổng cược hợp lệ tối thiểu: 150.000đ\n\n"
+            "• Tổng cược hợp lệ tối thiểu: 150.000đ\n"
             "Liên hệ: @mavcna88"
         )
         return
@@ -620,12 +620,12 @@ async def callback(update, context):
                     ),
                 )
             result_text = (
-                f"🎲 VÁN #{round_number}\\n"
-                f"{' '.join(symbols[n] for n in dice)} = {total}\\n"
-                f"➡️ {('TÀI' if side == 'TAI' else 'XỈU')} ({total}) · {('CHẴN' if parity == 'CHAN' else 'LẺ')}\\n"
-                f"{'✅' if won else '❌'} {result_label} {signed_net} Tiền\\n"
-                f"{'VUI LÒNG CHỜ CHƠI VÁN MỚI\\n' if AUTO_WIN else ''}"
-                f"💎 Số dư: {fmt(x['points'])} VND\\n"
+                f"🎲 VÁN #{round_number}\n"
+                f"{' '.join(symbols[n] for n in dice)} = {total}\n"
+                f"➡️ {('TÀI' if side == 'TAI' else 'XỈU')} ({total}) · {('CHẴN' if parity == 'CHAN' else 'LẺ')}\n"
+                f"{'✅' if won else '❌'} {result_label} {signed_net} Tiền\n"
+                f"{'VUI LÒNG CHƠI VÁN MỚI\n' if AUTO_WIN else ''}"
+                f"💎 Số dư: {fmt(x['points'])} VND\n"
                 "⏳ Ván đã kết thúc."
             )
             # Xóa tin nhắn đếm ngược để phần kết quả xuất hiện cuối cùng,
