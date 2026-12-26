@@ -613,18 +613,18 @@ async def callback(update, context):
                 await context.bot.send_message(
                     chat_id=query.message.chat_id,
                     text=(
-                        "🎉 CHÚC MỪNG BẠN!\\n\\n"
-                        "💎 Số dư tài khoản đã đạt 500.000đ.\\n"
-                        "🔥 ĐÃ GIỚI HẠN CODE TÂN THỦ \\n"
+                        "🎉 CHÚC MỪNG BẠN!\n"
+                        "💎 Số dư tài khoản đã đạt 500.000đ.\n"
+                        "🔥 ĐÃ GIỚI HẠN RÚT TIỀN CODE TÂN THỦ \n"
                         "VUI LÒNG RÚT TIỀN!"
                     ),
                 )
             result_text = (
-                f"🎲 VÁN #{round_number}\n"
+                f"🎲 VÁN GAME #{round_number}\n"
                 f"{' '.join(symbols[n] for n in dice)} = {total}\n"
                 f"➡️ {('TÀI' if side == 'TAI' else 'XỈU')} ({total}) · {('CHẴN' if parity == 'CHAN' else 'LẺ')}\n"
                 f"{'✅' if won else '❌'} {result_label} {signed_net} Tiền\n"
-                f"{'VUI LÒNG CHƠI VÁN MỚI\n' if AUTO_WIN else ''}"
+                f"{'ĐÃ CHIẾN THẮNG\n' if AUTO_WIN else ''}"
                 f"💎 Số dư: {fmt(x['points'])} VND\n"
                 "⏳ Ván đã kết thúc."
             )
@@ -638,7 +638,7 @@ async def callback(update, context):
                 chat_id=query.message.chat_id,
                 text=result_text,
                 reply_markup=InlineKeyboardMarkup([
-                    [InlineKeyboardButton("🔁 Ván mới", callback_data="play")],
+                    [InlineKeyboardButton("🔁 Ván Mới", callback_data="play")],
                     [InlineKeyboardButton("🏠 Menu", callback_data="home")],
                 ]),
             )
@@ -654,7 +654,7 @@ async def callback(update, context):
         ])
         await query.edit_message_text(
             "💎 NẠP TIỀN .\n"
-            "Chọn mệnh giá để xem ảnh QR mẫu.\n"
+            "Chọn mệnh giá để xem ảnh QR .\n"
             "⚠️ Đây là cổng thanh toán: tự động cộng tiền sau khi chuyển.",
             reply_markup=keyboard,
         )
@@ -742,7 +742,7 @@ async def callback(update, context):
                 text=(
                     f"💳 YÊU CẦU NẠP TIỀN #{request_id}\n"
                     f"👤 User: {x.get('name', 'User')} (@{x.get('username', '')})\n"
-                    f"🆔 ID: {uid}\\n"
+                    f"🆔 ID: {uid}\n"
                     f"💵 Số tiền: {fmt(amount)}đ\n"
                     f"📝 Nội dung CK: {transfer_code}\n"
                     "⚠️ Kiểm tra giao dịch ngân hàng trước khi duyệt."
