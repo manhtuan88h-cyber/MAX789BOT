@@ -793,7 +793,7 @@ async def run_game_round(query, context, uid, x, choice, bet):
                 logger.debug("Không cập nhật được đồng hồ đếm ngược của user %s", uid, exc_info=True)
             await asyncio.sleep(1)
 
-        # DEMO: xác suất thắng mục tiêu 95% cho lựa chọn của người chơi.
+        # DEMO: xác suất thắng mục tiêu 88% cho lựa chọn của người chơi.
         # Chỉ thay cách chọn bộ xúc xắc; các phần xử lý khác giữ nguyên.
         all_dice = [
             (a, b, c)
@@ -810,7 +810,7 @@ async def run_game_round(query, context, uid, x, choice, bet):
 
         winning_dice = [d for d in all_dice if matches_choice(d)]
         losing_dice = [d for d in all_dice if not matches_choice(d)]
-        dice = list(random.choice(winning_dice if random.random() < 0.95 else losing_dice))
+        dice = list(random.choice(winning_dice if random.random() < 0.88 else losing_dice))
 
         # Gửi 3 sticker tương ứng với mặt xúc xắc (6 sticker đầu của botsproject_dice).
         # Nếu Telegram lỗi sticker, vẫn tiếp tục gửi kết quả bằng tin nhắn.
