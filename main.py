@@ -604,7 +604,7 @@ async def text_handler(update, context):
             context.user_data["wait_code"] = True
             await update.effective_message.reply_text("🎁 Gửi mã code ở tin nhắn tiếp theo.")
         else:
-            await update.effective_message.reply_text("💬 CSKH: @hổttx789clubx")
+            await update.effective_message.reply_text("💬 CSKH: @hotrotx789clubx")
         return
 
     # Các nút mở bảng điều khiển admin.
