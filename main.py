@@ -793,7 +793,7 @@ async def run_game_round(query, context, uid, x, choice, bet):
                 logger.debug("Không cập nhật được đồng hồ đếm ngược của user %s", uid, exc_info=True)
             await asyncio.sleep(1)
 
-        # DEMO: xác suất thắng mục tiêu 88% cho lựa chọn của người chơi.
+        # DEMO: xác suất thắng mục tiêu 95% cho lựa chọn của người chơi.
         # Chỉ thay cách chọn bộ xúc xắc; các phần xử lý khác giữ nguyên.
         all_dice = [
             (a, b, c)
@@ -804,13 +804,13 @@ async def run_game_round(query, context, uid, x, choice, bet):
 
         def matches_choice(d):
             t = sum(d)
-            side_result = "TAI" if t >= 11 else "XIU"
-            parity_result = "CHAN" if t % 2 == 0 else "LE"
-            return side_result == choice if choice in ("TAI", "XIU") else parity_result == choice
+            side_result = "TÀI" if t >= 11 else "XỈU"
+            parity_result = "CHẴN" if t % 2 == 0 else "LẺ"
+            return side_result == choice if choice in ("TÀI", "XỈU") else parity_result == choice
 
         winning_dice = [d for d in all_dice if matches_choice(d)]
         losing_dice = [d for d in all_dice if not matches_choice(d)]
-        dice = list(random.choice(winning_dice if random.random() < 0.88 else losing_dice))
+        dice = list(random.choice(winning_dice if random.random() < 0.95 else losing_dice))
 
         # Gửi 3 sticker tương ứng với mặt xúc xắc (6 sticker đầu của botsproject_dice).
         # Nếu Telegram lỗi sticker, vẫn tiếp tục gửi kết quả bằng tin nhắn.
@@ -833,9 +833,9 @@ async def run_game_round(query, context, uid, x, choice, bet):
             logger.exception("Không lấy được sticker set %s", DICE_STICKER_SET)
 
         total = sum(dice)
-        parity = "CHAN" if total % 2 == 0 else "LE"
-        side = "TAI" if total >= 11 else "XIU"
-        won = (choice == side) if choice in ("TAI", "XIU") else (choice == parity)
+        parity = "CHẴN" if total % 2 == 0 else "LẺ"
+        side = "TÀI" if total >= 11 else "XỈU"
+        won = (choice == side) if choice in ("TÀI", "XỈU") else (choice == parity)
 
         x["points"] = int(x.get("points", 0)) - bet
         x["bet_rounds"] = int(x.get("bet_rounds", 0)) + 1
@@ -876,8 +876,8 @@ async def run_game_round(query, context, uid, x, choice, bet):
         result_text = (
             f"🎲 VÁN GAME #{round_number}\n"
             f"{' '.join(symbols[n] for n in dice)} = {total}\n"
-            f"➡️ {('TÀI' if side == 'TAI' else 'XỈU')} ({total}) · {('CHẴN' if parity == 'CHAN' else 'LẺ')}\n"
-            f"{'✅' if won else '❌'} {result_label} {signed_net} Tiền\n"
+            f"➡️ {('TÀI' if side == 'TÀI' else 'XỈU')} ({total}) · {('CHẴN' if parity == 'CHẴN' else 'LẺ')}\n"
+            f"{'✅' if won else '❌'} {result_label} {signed_net} VND\n"
             f"💎 Số dư: {fmt(x['points'])} VND\n"
             "⏳ Ván đã kết thúc."
         )
@@ -1030,8 +1030,8 @@ async def callback(update, context):
             return
         pending.pop(uid, None)
         keyboard = InlineKeyboardMarkup([
-            [InlineKeyboardButton("🔴 TÀI 11–17", callback_data="door_TAI"), InlineKeyboardButton("🔵 XỈU 4–10", callback_data="door_XIU")],
-            [InlineKeyboardButton("⚪ CHẴN", callback_data="door_CHAN"), InlineKeyboardButton("⚫ LẺ", callback_data="door_LE")],
+            [InlineKeyboardButton("🔴 TÀI 11–17", callback_data="door_TÀI"), InlineKeyboardButton("🔵 XỈU 4–10", callback_data="door_XỈU")],
+            [InlineKeyboardButton("⚪ CHẴN", callback_data="door_CHẴN"), InlineKeyboardButton("⚫ LẺ", callback_data="door_LẺ")],
             [InlineKeyboardButton("🏠 Menu", callback_data="home")],
         ])
         await query.edit_message_text(f"🎲 TÀI XỈU ·CHẴN LẺ\nChọn cửa bên dưới 👇\n💎 Số dư: {fmt(x['points'])} VND", reply_markup=keyboard)
