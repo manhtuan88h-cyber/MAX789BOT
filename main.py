@@ -129,7 +129,7 @@ def admin_reply_keyboard():
         [["👥 /users", "📥 Duyệt nạp"],
          ["📤 Duyệt rút", "➕ Cộng tiền"],
          ["➖ Trừ tiền", "📢 Thông báo"],
-         ["👑 Bảng ADMIN", "🏠 Menu khách"]],
+         ["👑 Bảng ADMIN", "🏠 Menu "]],
         resize_keyboard=True,
         is_persistent=True,
     )
@@ -581,11 +581,11 @@ async def text_handler(update, context):
     uid_text = str(update.effective_user.id)
 
     # Các nút menu cố định của khách hàng.
-    if text in {"🎲 Chơi game", "💰 Nạp tiền", "💸 Rút tiền", "👤 Tài khoản", "🎁 Nhập code", "💬 Hỗ trợ"}:
-        if text == "🎲 Chơi game":
+    if text in {"🎲 Chơi Game", "💰 Nạp tiền", "💸 Rút tiền", "👤 Tài khoản", "🎁 Nhập code", "💬 Hỗ trợ"}:
+        if text == "🎲 Chơi Game":
             keyboard = InlineKeyboardMarkup([
-                [InlineKeyboardButton("🔴 TÀI 11–17", callback_data="door_TAI"), InlineKeyboardButton("🔵 XỈU 4–10", callback_data="door_XIU")],
-                [InlineKeyboardButton("⚪ CHẴN", callback_data="door_CHAN"), InlineKeyboardButton("⚫ LẺ", callback_data="door_LE")],
+                [InlineKeyboardButton("🔴 TÀI 11–18", callback_data="door_TÀI"), InlineKeyboardButton("🔵 XỈU 3–10", callback_data="door_XỈU")],
+                [InlineKeyboardButton("⚪ CHẴN", callback_data="door_CHẴN"), InlineKeyboardButton("⚫ LẺ", callback_data="door_LẺ")],
             ])
             await update.effective_message.reply_text("🎲 CHỌN CỬA CHƠI:", reply_markup=keyboard)
         elif text == "💰 Nạp tiền":
@@ -604,7 +604,7 @@ async def text_handler(update, context):
             context.user_data["wait_code"] = True
             await update.effective_message.reply_text("🎁 Gửi mã code ở tin nhắn tiếp theo.")
         else:
-            await update.effective_message.reply_text("💬 CSKH: @mavcna88")
+            await update.effective_message.reply_text("💬 CSKH: @hổttx789clubx")
         return
 
     # Các nút mở bảng điều khiển admin.
@@ -632,7 +632,7 @@ async def text_handler(update, context):
         if text == "📢 Thông báo":
             await update.effective_message.reply_text("Dùng: /thongbao Nội dung thông báo")
             return
-        if text == "🏠 Menu khách":
+        if text == "🏠 Menu ":
             await update.effective_message.reply_text("Menu khách hàng đã bật.", reply_markup=customer_reply_keyboard())
             return
 
