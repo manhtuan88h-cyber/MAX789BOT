@@ -116,7 +116,7 @@ def menu(uid=None):
 
 def customer_reply_keyboard():
     return ReplyKeyboardMarkup(
-        [["🎲 Chơi game", "💰 Nạp tiền"],
+        [["🎲 Chơi Game", "💰 Nạp tiền"],
          ["💸 Rút tiền", "👤 Tài khoản"],
          ["🎁 Nhập code", "💬 Hỗ trợ"]],
         resize_keyboard=True,
