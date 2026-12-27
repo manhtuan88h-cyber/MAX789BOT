@@ -152,16 +152,16 @@ async def start(update, context):
         save(USER_FILE, users)
 
     confirmation = (
-        "✅ ĐÃ NHẬP THÀNH CÔNG CODE TÂN THỦ: TANTHU789CLUB\\n"
-        + ("🎁 Bạn được cộng: 50.000 VND\\n" if not already_claimed
-           else "ℹ️ Code tân thủ đã được nhận trước đó.\\n")
+        "✅ ĐÃ NHẬP THÀNH CÔNG CODE TÂN THỦ: TANTHU789CLUB\n"
+        + ("🎁 Bạn được cộng: 50.000 VND\n" if not already_claimed
+           else "ℹ️ Code tân thủ đã được nhận trước đó.\n")
     )
     await update.effective_message.reply_text(
-        "🎲 TÀI XỈU CHẴN LẺ\\n"
-        "Chào mừng bạn đến với tài xỉu 789CLUB!\\n"
+        "🎲 TÀI XỈU CHẴN LẺ\n"
+        "Chào mừng bạn đến với tài xỉu 789CLUB!\n"
         + confirmation
-        + " 💸 Rút tiền: nạp tối thiểu 20.000đ, cược tối thiểu 3 vòng.\\n"
-        + f"Chọn mục bên dưới 👇\\n💎 Số dư: {fmt(x['points'])} vnd",
+        + " 💸 Rút tiền: nạp tối thiểu 20.000đ, cược tối thiểu 3 vòng.\n"
+        + f"Chọn mục bên dưới 👇\n💎 Số dư: {fmt(x['points'])} vnd",
         reply_markup=menu(str(update.effective_user.id)),
     )
 
