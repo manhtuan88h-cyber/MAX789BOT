@@ -11,7 +11,7 @@ from telegram.ext import Application, CommandHandler, CallbackQueryHandler, Mess
 
 TOKEN = os.getenv("BOT_TOKEN", "")
 ADMIN = int(os.getenv("ADMIN_ID", "0") or 0)
-SUPPORT = "https://t.me/mavcna88"
+SUPPORT = "https://t.me/hotrotx789clubx"
 USER_FILE = "users.json"
 CODE_FILE = "codes.json"
 QR_FILE = "QR_VietQR.png"
@@ -391,7 +391,7 @@ async def rut(update, context):
             "• Rút tối thiểu: 100.000đ\n"
             "• Cược tối thiểu: 3 vòng\n"
             "• Tổng cược hợp lệ tối thiểu: 150.000đ\n"
-            "Liên hệ: @mavcna88"
+            "Liên hệ: @hotrotx789clubx"
         )
         return
     try:
