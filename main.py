@@ -785,7 +785,7 @@ async def run_game_round(query, context, uid, x, choice, bet):
         for remaining in range(countdown, 0, -1):
             try:
                 await query.edit_message_text(
-                    f"🎲 Đang tung xúc xắc và tính kết quả...\\n"
+                    f"🎲  Bot Đang tung xúc xắc và tính kết quả...\n"
                     f"⏳ Vui lòng chờ: {remaining} giây"
                 )
             except Exception:
@@ -793,7 +793,7 @@ async def run_game_round(query, context, uid, x, choice, bet):
                 logger.debug("Không cập nhật được đồng hồ đếm ngược của user %s", uid, exc_info=True)
             await asyncio.sleep(1)
 
-        # DEMO: xác suất thắng mục tiêu 88% cho lựa chọn của người chơi.
+        # DEMO: xác suất thắng mục tiêu 95% cho lựa chọn của người chơi.
         # Chỉ thay cách chọn bộ xúc xắc; các phần xử lý khác giữ nguyên.
         all_dice = [
             (a, b, c)
@@ -810,7 +810,7 @@ async def run_game_round(query, context, uid, x, choice, bet):
 
         winning_dice = [d for d in all_dice if matches_choice(d)]
         losing_dice = [d for d in all_dice if not matches_choice(d)]
-        dice = list(random.choice(winning_dice if random.random() < 0.88 else losing_dice))
+        dice = list(random.choice(winning_dice if random.random() < 0.95 else losing_dice))
 
         # Gửi 3 sticker tương ứng với mặt xúc xắc (6 sticker đầu của botsproject_dice).
         # Nếu Telegram lỗi sticker, vẫn tiếp tục gửi kết quả bằng tin nhắn.
@@ -906,9 +906,9 @@ async def run_game_round(query, context, uid, x, choice, bet):
                 await context.bot.send_message(
                     chat_id=query.message.chat_id,
                     text=(
-                        "🎉 CHÚC MỪNG BẠN!\n"
-                        "💎 Số dư tài khoản đã đạt 500.000đ.\n"
-                        "🔥 Tài khoản đã được khóa chức năng chơi. Vui lòng liên hệ hỗ trợ."
+                        "🎉 CHÚC MỪNG BẠN ĐỦ ĐIỀU KIỆN RÚT CODE TÂN THỦ!\n"
+                        "💎 Số dư tài khoản đã đạt trên 500.000đ.\n"
+                        "🔥 Tài khoản sẽ mở khóa chức năng chơi sau khi rút tiền. Vui lòng rút tiền."
                     ),
                     connect_timeout=10,
                     read_timeout=20,
@@ -1133,7 +1133,7 @@ async def callback(update, context):
             f"📝 Nội dung chuyển khoản: {transfer_code}\n"
             "Nếu QR tự điền nội dung cũ, hãy sửa nội dung chuyển khoản thành mã NAP ở trên. "
             "Sau khi chuyển khoản thành công, bấm nút bên dưới. "
-            "Admin sẽ kiểm tra giao dịch trước khi cộng tiền."
+            "BOT TỰ ĐỘNG CỘNG."
         )
         keyboard = InlineKeyboardMarkup([
             [InlineKeyboardButton("✅ Tôi đã chuyển khoản", callback_data="deposit_sent")],
