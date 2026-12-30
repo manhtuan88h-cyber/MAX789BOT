@@ -118,8 +118,6 @@ async def send_referral_page(message, tg_user, bot):
         f"🎁 Mức thưởng: {fmt(REFERRAL_REWARD)}đ/người\n"
         f"💳 Điều kiện: Bạn bè cần nạp đã được Admin xác nhận đủ điều kiện {fmt(REFERRAL_MIN_DEPOSIT)}đ.\n
     )
-
-
 def get_user(tg_user):
     uid = str(tg_user.id)
     if uid not in users:
