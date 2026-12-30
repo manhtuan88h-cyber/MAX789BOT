@@ -110,14 +110,13 @@ async def send_referral_page(message, tg_user, bot):
     await message.reply_text(
         "🎁 GIỚI THIỆU BẠN BÈ\n"
         "━━━━━━━━━━━━━━━━━━\n"
-        "Mời bạn bè tham gia bằng link riêng của bạn.\n\n"
-        f"🔗 Link giới thiệu:\n{referral_link}\n\n"
+        "Mời bạn bè tham gia bằng link riêng của bạn.\n"
+        f"🔗 Link giới thiệu:\n{referral_link}\n"
         f"👥 Bạn bè đã tham gia: {invited}\n"
         f"✅ Lượt giới thiệu nhận thưởng: {int(user_data.get('referral_success', 0))}\n"
         f"💰 Tổng thưởng đã nhận: {fmt(earned)}đ\n\n"
         f"🎁 Mức thưởng: {fmt(REFERRAL_REWARD)}đ/người\n"
-        f"💳 Điều kiện: Bạn bè cần nạp đã được Admin xác nhận đủ {fmt(REFERRAL_MIN_DEPOSIT)}đ.\n"
-        "⚠️ Mỗi tài khoản chỉ được tính thưởng một lần; tự giới thiệu không hợp lệ."
+        f"💳 Điều kiện: Bạn bè cần nạp đã được Admin xác nhận đủ điều kiện {fmt(REFERRAL_MIN_DEPOSIT)}đ.\n
     )
 
 
