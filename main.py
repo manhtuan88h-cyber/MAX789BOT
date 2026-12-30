@@ -116,8 +116,7 @@ async def send_referral_page(message, tg_user, bot):
         f"✅ Lượt giới thiệu nhận thưởng: {int(user_data.get('referral_success', 0))}\n"
         f"💰 Tổng thưởng đã nhận: {fmt(earned)}đ\n\n"
         f"🎁 Mức thưởng: {fmt(REFERRAL_REWARD)}đ/người\n"
-        f"💳 Điều kiện: Bạn bè cần nạp đã được Admin xác nhận đủ {fmt(REFERRAL_MIN_DEPOSIT)}đ.\n"
-        "⚠️ Mỗi tài khoản chỉ được tính thưởng một lần; tự giới thiệu không hợp lệ."
+        f"💳 Điều kiện: BẠN NÈ CẦN NẠP TỐI THIỂU 100K{fmt(REFERRAL_MIN_DEPOSIT)}đ.\n"
     )
 
 
@@ -161,7 +160,7 @@ def menu(uid=None):
         [InlineKeyboardButton("🎁 Nhập code", callback_data="enter")],
         [InlineKeyboardButton("💎 Nạp Tiền ", callback_data="topup"), InlineKeyboardButton("💰 Rút Tiền", callback_data="withdraw_info")],
         [InlineKeyboardButton("👤 Tài khoản", callback_data="account"), InlineKeyboardButton("📜 Lịch sử", callback_data="history")],
-        [InlineKeyboardButton("🎁 Giới thiệu bạn bè", callback_data="referral")],
+        [InlineKeyboardButton("🪎 Giới thiệu bạn bè", callback_data="referral")],
         [InlineKeyboardButton("💬 CSKH", url=SUPPORT)],
     ])
 
@@ -173,7 +172,7 @@ def customer_reply_keyboard(uid=None):
         [[play_label, "💰 Nạp tiền"],
          ["💸 Rút tiền", "👤 Tài khoản"],
          ["🎁 Nhập code", "💬 Hỗ trợ"],
-         ["🎁 Giới thiệu bạn bè"],
+         ["🪎 Giới thiệu bạn bè"],
          ["🔔 Thông Báo Rút Tiền"],
          ["🏠 Menu"]],
         resize_keyboard=True,
