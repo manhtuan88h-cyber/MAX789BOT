@@ -108,14 +108,14 @@ async def send_referral_page(message, tg_user, bot):
     user_data = users.get(uid, {})
     earned = int(user_data.get("referral_earned", 0))
     await message.reply_text(
-        "🎁 GIỚI THIỆU BẠN BÈ\n"
+        "🪎 GIỚI THIỆU BẠN BÈ\n"
         "━━━━━━━━━━━━━━━━━━\n"
         "Mời bạn bè tham gia bằng link riêng của bạn.\n\n"
         f"🔗 Link giới thiệu:\n{referral_link}\n\n"
         f"👥 Bạn bè đã tham gia: {invited}\n"
         f"✅ Lượt giới thiệu nhận thưởng: {int(user_data.get('referral_success', 0))}\n"
         f"💰 Tổng thưởng đã nhận: {fmt(earned)}đ\n\n"
-        f"🎁 Mức thưởng: {fmt(REFERRAL_REWARD)}đ/người\n"
+        f"🪎 Mức thưởng: {fmt(REFERRAL_REWARD)}đ/người\n"
         f"💳 Điều kiện: BẠN NÈ CẦN NẠP TỐI THIỂU 100K{fmt(REFERRAL_MIN_DEPOSIT)}đ.\n"
     )
 
