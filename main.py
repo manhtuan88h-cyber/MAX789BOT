@@ -108,7 +108,7 @@ async def send_referral_page(message, tg_user, bot):
     user_data = users.get(uid, {})
     earned = int(user_data.get("referral_earned", 0))
     await message.reply_text(
-        "🪎 GIỚI THIỆU BẠN BÈ\n"
+        "🎁 GIỚI THIỆU BẠN BÈ\n"
         "━━━━━━━━━━━━━━━━━━\n"
         "Mời bạn bè tham gia bằng link riêng của bạn.\n\n"
         f"🔗 Link giới thiệu:\n{referral_link}\n\n"
@@ -160,7 +160,7 @@ def menu(uid=None):
         [InlineKeyboardButton("🎁 Nhập code", callback_data="enter")],
         [InlineKeyboardButton("💎 Nạp Tiền ", callback_data="topup"), InlineKeyboardButton("💰 Rút Tiền", callback_data="withdraw_info")],
         [InlineKeyboardButton("👤 Tài khoản", callback_data="account"), InlineKeyboardButton("📜 Lịch sử", callback_data="history")],
-        [InlineKeyboardButton("🪎 Giới thiệu bạn bè", callback_data="referral")],
+        [InlineKeyboardButton("🎁 Giới thiệu bạn bè", callback_data="referral")],
         [InlineKeyboardButton("💬 CSKH", url=SUPPORT)],
     ])
 
@@ -172,7 +172,7 @@ def customer_reply_keyboard(uid=None):
         [[play_label, "💰 Nạp tiền"],
          ["💸 Rút tiền", "👤 Tài khoản"],
          ["🎁 Nhập code", "💬 Hỗ trợ"],
-         ["🪎 Giới thiệu bạn bè"],
+         ["🎁 Giới thiệu bạn bè"],
          ["🔔 Thông Báo Rút Tiền"],
          ["🏠 Menu"]],
         resize_keyboard=True,
